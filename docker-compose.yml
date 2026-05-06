@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    container_name: policypilot_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+
+  frontend:
+    image: python:3.11-slim
+    container_name: policypilot_frontend
+    working_dir: /app
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./frontend:/app
+    command: >
+      sh -c "pip install --no-cache-dir -r requirements.txt &&
+             streamlit run streamlit_app.py --server.address=0.0.0.0 --server.port=8501"
+    depends_on:
+      - backend
